@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyen Pham Toan Khoa — Mechanical &amp; Structural Engineering Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#070b12',
+            surface: '#0d1422',
+            surface2: '#131d30',
+            accent: '#38bdf8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #070b12;
+      color: #e2e8f0;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.11), transparent 34%),
+        radial-gradient(circle at 88% 4%, rgba(34, 211, 238, 0.08), transparent 30%),
+        linear-gradient(to bottom, #070b12, #05080e);
+      overflow-x: hidden;
+    }
+    .blueprint-grid {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    }
+    .eng-card {
+      background: linear-gradient(180deg, rgba(15, 23, 40, 0.94) 0%, rgba(10, 16, 29, 0.98) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.85);
+    }
+    .diagram-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      background: #080d17;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .diagram-canvas {
+      transform: scale(1.025);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070b12; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Slide-over Engineering Case Drawer */
+    .drawer-backdrop {
+      backdrop-filter: blur(8px);
+    }
+
+    @media print {
+      header, #project-filter-bar, #subcase-switcher, .no-print, #lightbox-modal, #case-drawer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .eng-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+      .text-white, .text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400 {
+        color: #0f172a !important;
+      }
+      .text-sky-400, .text-sky-300 {
+        color: #0369a1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070b12]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/10 font-mono text-sm font-bold text-sky-300">
+          K
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold tracking-tight text-white">Nguyen Pham Toan Khoa</span>
+            <span class="hidden rounded-md border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 font-mono text-[10px] text-sky-300 sm:inline-block">
+              B.Eng · M.Eng Track (HCMUT)
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400">Machine Design · FEA (Nastran/ANSYS) · Welding QC · Automation</p>
+        </div>
+      </div>
+
+      <nav class="hidden items-center gap-1 lg:flex text-xs font-medium text-slate-300">
+        <a href="#bio" class="rounded-lg px-3 py-2 hover:bg-slate-800/70 hover:text-white transition">Profile &amp; Roadmap</a>
+        <a href="#projects" class="rounded-lg px-3 py-2 hover:bg-slate-800/70 hover:text-white transition">CV Projects</a>
+        <a href="#meindo-case" class="rounded-lg px-3 py-2 hover:bg-slate-800/70 hover:text-white transition">Meindo 45m FEA</a>
+        <a href="#timeline" class="rounded-lg px-3 py-2 hover:bg-slate-800/70 hover:text-white transition">Experience</a>
+        <a href="#judgment" class="rounded-lg px-3 py-2 hover:bg-slate-800/70 hover:text-white transition">Engineering Judgment</a>
+      </nav>
+
+      <div class="flex items-center gap-2 no-print">
+        <button id="btn-open-cv-drawer" type="button" class="rounded-xl border border-sky-400/40 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
+          CV / Case Brief
+        </button>
+        <button id="btn-print" type="button" class="rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-medium text-slate-200 hover:border-sky-400/50 hover:text-white transition">
+          Print / Export PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-14">
+
+    <!-- 1. Executive Hero & Engineer Bio + Career Roadmap -->
+    <section id="bio" class="blueprint-grid eng-card relative overflow-hidden rounded-3xl p-6 sm:p-10">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-medium text-sky-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+            Nguyen Pham Toan Khoa · 5+ Years Experience · Mechanical &amp; Structural Engineering
+          </div>
+
+          <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.55rem] lg:leading-[1.14]">
+            Machine Design, FEA Simulation &amp; <span class="text-sky-400">Welding Quality Control</span>
+          </h1>
+
+          <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+            Mechanical Engineering Technology graduate (<strong class="text-white">HCMUT</strong>) and M.Eng Applied Mechanics candidate with <strong class="text-white">5+ years of experience</strong> bridging industrial machinery design, iLogic/PLC automation, structural FEA (<em class="text-slate-200">Autodesk Nastran, ANSYS</em>), and heavy steel quality assurance (<em class="text-slate-200">fit-up, weld verification, BLA/PAI QC</em>).
+          </p>
+
+          <!-- Toolset Pills -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 font-mono text-xs text-sky-300">Autodesk Inventor &amp; iLogic</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 font-mono text-xs text-sky-300">Autodesk Nastran FEA</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 font-mono text-xs text-cyan-300">ANSYS (Nonlinear / Springback)</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 font-mono text-xs text-slate-200">SolidWorks</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 font-mono text-xs text-emerald-300">Excel VBA · C# / Python · Delta PLC</span>
+          </div>
+        </div>
+
+        <!-- Executive Snapshot Panel -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">FMC Vietnam (Current)</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Mega-Door 45m &amp; 20m</div>
+            <p class="mt-1 text-xs text-slate-400">Meindo blast/paint FEA &amp; erection</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">ATAD (2025–2026)</div>
+            <div class="mt-1.5 text-sm font-bold text-emerald-300">Heavy Steel QC &amp; VBA</div>
+            <p class="mt-1 text-xs text-slate-400">Long Thanh steel · BLA/PAI logs</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">R&amp;D Prototype</div>
+            <div class="mt-1.5 text-sm font-bold text-cyan-300">3D Tube Bender DN6</div>
+            <p class="mt-1 text-xs text-slate-400">ANSYS springback · Delta PLC</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">Credentials Track</div>
+            <div class="mt-1.5 font-mono text-sm font-bold text-amber-300">CSWIP 3.1 → IWE</div>
+            <p class="mt-1 text-xs text-slate-400">ISO 9712 NDT · AMPP / NACE</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Transparency Notice -->
+      <div class="mt-6 rounded-2xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-xs text-amber-100/90 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <strong class="font-mono text-amber-300">DATA TRANSPARENCY:</strong> Displacement, Von Mises stress, reaction (YT), mass, and reserve-factor values reflect the Autodesk Nastran Meindo Mega-Door FEA deliverables; supporting CV project briefs summarize verified scope without extrapolating unverified metrics.
+        </div>
+      </div>
+
+      <!-- Career Roadmap Strip -->
+      <div class="mt-8 border-t border-slate-800/80 pt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">Certification &amp; Competency Roadmap</span>
+          <span class="font-mono text-[11px] text-slate-400">Structural Integrity · Coating &amp; Welding Governance</span>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+            <div class="font-mono text-emerald-300">01 · WELDING QC</div>
+            <div class="mt-1 font-semibold text-white">CSWIP 3.1 / AWS CWI Track</div>
+            <p class="mt-0.5 text-slate-400">WPS/PQR verification, fit-up &amp; visual inspection</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+            <div class="font-mono text-sky-300">02 · NDT STANDARDS</div>
+            <div class="mt-1 font-semibold text-white">ISO 9712 (UT / MT / PT)</div>
+            <p class="mt-0.5 text-slate-400">Sub-surface &amp; toe-crack screening on heavy trusses</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+            <div class="font-mono text-amber-300">03 · COATING &amp; BLAST</div>
+            <div class="mt-1 font-semibold text-white">AMPP / NACE CIP Alignment</div>
+            <p class="mt-0.5 text-slate-400">Blast profile, DFT logs &amp; blast-room containment</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+            <div class="font-mono text-cyan-300">04 · ENGINEERING DEPTH</div>
+            <div class="mt-1 font-semibold text-white">IIW / IWE &amp; M.Eng Mechanics</div>
+            <p class="mt-0.5 text-slate-400">Nonlinear FEA sub-modeling &amp; fatigue life</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Project Filter & All CV Projects Grid -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">CV &amp; Engineering Portfolio</span>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Project Index &amp; Technical Scope</h2>
+          <p class="mt-1 text-xs text-slate-400">Filter by discipline or open the Case Drawer for scope, failure modes, and verification notes.</p>
+        </div>
+
+        <div id="project-filter-bar" class="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-1.5 no-print" role="group" aria-label="Project Filter">
+          <button data-filter="all" class="proj-filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-sky-500 text-slate-950 transition">All (6)</button>
+          <button data-filter="mega-door" class="proj-filter-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">FMC / Mega-Door</button>
+          <button data-filter="steel-qc" class="proj-filter-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">ATAD &amp; QC</button>
+          <button data-filter="machinery" class="proj-filter-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">Machine &amp; PLC</button>
+          <button data-filter="rd" class="proj-filter-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">R&amp;D Tube Bender</button>
+          <button data-filter="tooling" class="proj-filter-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">Tooling &amp; CAD</button>
+        </div>
+      </div>
+
+      <!-- 6 Comprehensive CV Project Cards -->
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <!-- 1. FMC Vietnam -->
+        <article data-category="mega-door" class="project-card eng-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[10px] text-sky-300">FMC Vietnam · Current</span>
+              <span class="font-mono text-[11px] text-slate-400">20m &amp; 45m Doors</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Mega-Door 45m &amp; Fold-Up Doors (Meindo)</h3>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Structural FEA and erection support for Meindo blast &amp; paint shop doors, plus industrial fold-up doors across <strong class="text-white">20 m &amp; 45 m</strong> spans (wind gusts, <em class="text-slate-200">pre-camber</em>, and fail-safe hoist drive checks).
+            </p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
+            <span class="font-mono text-[10px] text-slate-400">Nastran · Wind FEA · Erection</span>
+            <button type="button" data-case="fmc-megadoor" class="open-case-btn rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 font-mono text-[11px] text-sky-300 hover:bg-sky-500/20 transition no-print">
+              Case Brief →
+            </button>
+          </div>
+        </article>
+
+        <!-- 2. ATAD Steel Structure -->
+        <article data-category="steel-qc" class="project-card eng-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">ATAD · 2025–2026</span>
+              <span class="font-mono text-[11px] text-slate-400">Long Thanh QC</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Heavy Steel QC &amp; VBA Blasting/Painting Logs</h3>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Fit-up inspection and weld verification for heavy structural steel (including <strong class="text-white">Long Thanh Airport</strong> scope) paired with <strong class="text-white">Excel VBA</strong> automation for <strong class="text-white">BLA, PAI, CHECK_LIST, SURFACE_LOG, PAINTING_LOG</strong>.
+            </p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
+            <span class="font-mono text-[10px] text-slate-400">Weld QC · VBA · BLA/PAI</span>
+            <button type="button" data-case="atad-qc" class="open-case-btn rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300 hover:bg-emerald-500/20 transition no-print">
+              Case Brief →
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. R&D 3D Freeform Tube Bending -->
+        <article data-category="rd" class="project-card eng-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] text-cyan-300">R&amp;D · 2025–2026</span>
+              <span class="font-mono text-[11px] text-slate-400">HCMUT · Research</span>
+            </div>
+            <h3 class="text-base font-bold text-white">3D Freeform Tube Bending Machine (DN6)</h3>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Prototype DN6 freeform bender inspired by movable-die push-bending: <strong class="text-white">Inventor iLogic</strong>, <strong class="text-white">ANSYS</strong> springback compensation, <strong class="text-white">C#/Python</strong> middleware, and multi-axis <strong class="text-white">Delta PLC</strong> control.
+            </p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
+            <span class="font-mono text-[10px] text-slate-400">ANSYS · Delta PLC · M.Eng</span>
+            <button type="button" data-case="tube-bender" class="open-case-btn rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] text-cyan-300 hover:bg-cyan-500/20 transition no-print">
+              Case Brief →
+            </button>
+          </div>
+        </article>
+
+        <!-- 4. Inertial Stamping & Indexing -->
+        <article data-category="machinery" class="project-card eng-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-300">Machinery · Prior</span>
+              <span class="font-mono text-[11px] text-slate-400">Shock Isolation</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Inertial Stamping, Riveting &amp; Rotary Indexing</h3>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Inertial stamping and riveting modules integrated with a <strong class="text-white">rotary indexing press</strong>, engineered for shock-load isolation and repeatable datum locking.
+            </p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
+            <span class="font-mono text-[10px] text-slate-400">Indexing · Shock Control</span>
+            <button type="button" data-case="inertial-stamping" class="open-case-btn rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] text-amber-300 hover:bg-amber-500/20 transition no-print">
+              Case Brief →
+            </button>
+          </div>
+        </article>
+
+        <!-- 5. Roll-Forming & Orbital Welding -->
+        <article data-category="machinery" class="project-card eng-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-300">Commissioning</span>
+              <span class="font-mono text-[11px] text-slate-400">C/Z Purlin &amp; Orbital</span>
+            </div>
+            <h3 class="text-base font-bold text-white">C/Z Purlin Roll-Forming &amp; Orbital Welding Line</h3>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Multi-purpose C/Z purlin roll-forming line (field PLC commissioning) and <strong class="text-white">orbital welding</strong> system with oscillation drive, plant surveys, and concept CAD.
+            </p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
+            <span class="font-mono text-[10px] text-slate-400">PLC Tuning · Oscillation</span>
+            <button type="button" data-case="roll-forming" class="open-case-btn rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] text-amber-300 hover:bg-amber-500/20 transition no-print">
+              Case Brief →
+            </button>
+          </div>
+        </article>
+
+        <!-- 6. Custom Tooling & CAD Governance -->
+        <article data-category="tooling" class="project-card eng-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md border border-slate-600/60 bg-slate-800/80 px-2.5 py-0.5 font-mono text-[10px] text-slate-200">Tooling &amp; CAD</span>
+              <span class="font-mono text-[11px] text-slate-400">2100×1500×750</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Custom 2100×1500×750mm Workstation &amp; iLogic</h3>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Steel-frame, rubberwood-top U-shaped workstation (<strong class="text-white">2100×1500×750 mm</strong>), automated PDF/tolerance export via <strong class="text-white">Inventor iLogic</strong>, and pre-weld vs. post-weld revision discipline.
+            </p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
+            <span class="font-mono text-[10px] text-slate-400">iLogic · DFM · Rev Control</span>
+            <button type="button" data-case="custom-tooling" class="open-case-btn rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1 font-mono text-[11px] text-slate-200 hover:bg-slate-700 transition no-print">
+              Case Brief →
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Featured Case Study: Meindo Blast & Paint Shop 45m Mega-Door -->
+    <section id="meindo-case" data-category="mega-door" class="project-card space-y-6">
+      <div class="eng-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-slate-800/80 pb-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 font-mono text-[11px] text-sky-300">
+              Featured Case Study · Autodesk Nastran Linear Static FEA
+            </div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Meindo Blast &amp; Paint Shop — 45m Mega-Door
+            </h2>
+            <p class="max-w-3xl text-sm text-slate-300">
+              Stiffness, bar Von Mises stress, reaction forces (YT), and reserve-factor evaluation across Intermediate and Upper 45 m trusses under <span class="font-mono text-sky-300">100 km/h (Service)</span> and <span class="font-mono text-rose-300">155 km/h (Ultimate Gust)</span> wind cases.
+            </p>
+          </div>
+
+          <!-- Interactive Wind Subcase Switcher -->
+          <div class="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-950/90 p-1 no-print" role="group" aria-label="Wind Subcase Switcher">
+            <button data-subcase="all" class="sub-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-sky-500 text-slate-950 transition">All Cases</button>
+            <button data-subcase="100" class="sub-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">100 km/h</button>
+            <button data-subcase="155" class="sub-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">155 km/h</button>
+          </div>
+        </div>
+
+        <!-- Data Matrix Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60">
+          <table class="w-full min-w-[860px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-900/90 text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <th class="px-5 py-3.5">Model / Beam ID</th>
+                <th class="px-4 py-3.5">Mesh &amp; Basis</th>
+                <th class="px-4 py-3.5">Wind Subcase</th>
+                <th class="px-4 py-3.5 text-right">Disp Max (mm)</th>
+                <th class="px-4 py-3.5 text-right">Von Mises (MPa)</th>
+                <th class="px-4 py-3.5 text-right">YT React (kN)</th>
+                <th class="px-4 py-3.5 text-right">Min SF</th>
+                <th class="px-5 py-3.5">Disposition</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80 font-mono text-xs">
+              <tr data-subcase="100" class="fea-row hover:bg-slate-800/40 transition">
+                <td class="px-5 py-4 font-sans">
+                  <div class="font-semibold text-white">Intermediate Beam</div>
+                  <div class="font-mono text-[11px] text-slate-400">FEA-SKE-INTERMEDIATE-BEAM-45M-2</div>
+                </td>
+                <td class="px-4 py-4 text-slate-300">997 nodes · 1,086 elems · 1.371 t</td>
+                <td class="px-4 py-4"><span class="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-sky-300">100 km/h</span></td>
+                <td class="px-4 py-4 text-right text-white">79.02</td>
+                <td class="px-4 py-4 text-right text-white">133.3</td>
+                <td class="px-4 py-4 text-right text-sky-300">31.95</td>
+                <td class="px-4 py-4 text-right font-bold text-emerald-400">1.554</td>
+                <td class="px-5 py-4 font-sans text-emerald-300">Service OK · Verify pre-camber</td>
+              </tr>
+              <tr data-subcase="155" class="fea-row hover:bg-slate-800/40 transition">
+                <td class="px-5 py-4 font-sans">
+                  <div class="font-semibold text-white">Intermediate Beam</div>
+                  <div class="font-mono text-[11px] text-slate-400">FEA-SKE-INTERMEDIATE-BEAM-45M-2</div>
+                </td>
+                <td class="px-4 py-4 text-slate-300">997 nodes · 1,086 elems · 1.371 t</td>
+                <td class="px-4 py-4"><span class="rounded border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-rose-300">155 km/h</span></td>
+                <td class="px-4 py-4 text-right font-bold text-rose-300">190.31</td>
+                <td class="px-4 py-4 text-right font-bold text-rose-300">321.0</td>
+                <td class="px-4 py-4 text-right text-rose-300">76.95</td>
+                <td class="px-4 py-4 text-right font-bold text-rose-400">0.645</td>
+                <td class="px-5 py-4 font-sans text-rose-300">Local yield &lt; 1.0 · Reinforce</td>
+              </tr>
+              <tr data-subcase="100" class="fea-row hover:bg-slate-800/40 transition">
+                <td class="px-5 py-4 font-sans">
+                  <div class="font-semibold text-white">Upper Beam</div>
+                  <div class="font-mono text-[11px] text-slate-400">FEA-UPPER-BEAM-45M-3</div>
+                </td>
+                <td class="px-4 py-4 text-slate-300">174 nodes · 382 elems · A36 (248.2 MPa)</td>
+                <td class="px-4 py-4"><span class="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-sky-300">100 km/h</span></td>
+                <td class="px-4 py-4 text-right text-white">74.38</td>
+                <td class="px-4 py-4 text-right text-white">219.6</td>
+                <td class="px-4 py-4 text-right text-slate-400">—</td>
+                <td class="px-4 py-4 text-right font-bold text-emerald-400">1.141</td>
+                <td class="px-5 py-4 font-sans text-emerald-300">Marginal · Audit end joint</td>
+              </tr>
+              <tr data-subcase="155" class="fea-row hover:bg-slate-800/40 transition">
+                <td class="px-5 py-4 font-sans">
+                  <div class="font-semibold text-white">Upper Beam</div>
+                  <div class="font-mono text-[11px] text-slate-400">FEA-UPPER-BEAM-45M-3</div>
+                </td>
+                <td class="px-4 py-4 text-slate-300">174 nodes · 382 elems · A36 (248.2 MPa)</td>
+                <td class="px-4 py-4"><span class="rounded border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-rose-300">155 km/h</span></td>
+                <td class="px-4 py-4 text-right font-bold text-amber-300">86.45</td>
+                <td class="px-4 py-4 text-right font-bold text-amber-300">253.7</td>
+                <td class="px-4 py-4 text-right text-slate-400">—</td>
+                <td class="px-4 py-4 text-right font-bold text-amber-400">0.987</td>
+                <td class="px-5 py-4 font-sans text-amber-300">Near yield · Sub-model hotspot</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SVG Comparison Chart -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">Wind Subcase Comparison (Interactive SVG)</h3>
+              <p class="text-xs text-slate-400">Switch metrics to benchmark against service deflection and ASTM A36 yield</p>
+            </div>
+            <div id="chart-metric-group" class="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-900 p-1 text-xs no-print">
+              <button data-metric="disp" class="metric-tab rounded-lg px-3 py-1.5 font-medium bg-sky-500/20 text-sky-300 border border-sky-400/30">Displacement (mm)</button>
+              <button data-metric="stress" class="metric-tab rounded-lg px-3 py-1.5 font-medium text-slate-400 hover:text-white border border-transparent">Von Mises (MPa)</button>
+              <button data-metric="sf" class="metric-tab rounded-lg px-3 py-1.5 font-medium text-slate-400 hover:text-white border border-transparent">Min SF</button>
+            </div>
+          </div>
+
+          <div class="mt-4 relative">
+            <svg id="fea-svg-chart" viewBox="0 0 860 270" class="w-full h-auto overflow-visible" role="img" aria-label="FEA Comparison Chart"></svg>
+            <div id="svg-tooltip" class="pointer-events-none hidden rounded-xl border border-slate-700 bg-slate-950/95 px-3 py-2 text-xs font-mono text-slate-100 shadow-xl"></div>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-sky-400"></span> 100 km/h Service</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-rose-400"></span> 155 km/h Ultimate</span>
+            </div>
+            <span id="svg-ref-text" class="font-mono text-amber-300"></span>
+          </div>
+        </div>
+
+        <!-- Schematic / Contour Canvas Diagrams for Each Subcase -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white">Contour &amp; Deflection Schematics (Interactive Canvas)</h3>
+            <span class="text-xs text-slate-400">Click any diagram to inspect in Lightbox</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Canvas 1 -->
+            <article data-subcase="100" class="contour-card group rounded-2xl border border-slate-800 bg-slate-950/75 overflow-hidden flex flex-col">
+              <button type="button" class="canvas-trigger overflow-hidden text-left focus:outline-none" data-diagram="inter-100" data-title="Intermediate Beam (45m) · 100 km/h Displacement Contour (Max 79.02 mm, YT 31.95 kN, SF 1.554)">
+                <canvas data-diagram="inter-100" class="diagram-canvas"></canvas>
+              </button>
+              <div class="p-4 space-y-1">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="text-sky-300">INTER · 100 KM/H</span>
+                  <span class="text-emerald-400">SF 1.554</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Disp Max 79.02 mm</div>
+                <p class="text-xs text-slate-400">Peak 133.3 MPa · YT 31.95 kN · Serviceable.</p>
+              </div>
+            </article>
+
+            <!-- Canvas 2 -->
+            <article data-subcase="155" class="contour-card group rounded-2xl border border-slate-800 bg-slate-950/75 overflow-hidden flex flex-col">
+              <button type="button" class="canvas-trigger overflow-hidden text-left focus:outline-none" data-diagram="inter-155" data-title="Intermediate Beam (45m) · 155 km/h Stress & Hotspot Contour (Max 321.0 MPa, YT 76.95 kN, SF 0.645)">
+                <canvas data-diagram="inter-155" class="diagram-canvas"></canvas>
+              </button>
+              <div class="p-4 space-y-1">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="text-rose-300">INTER · 155 KM/H</span>
+                  <span class="text-rose-400">SF 0.645</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Stress Max 321.0 MPa</div>
+                <p class="text-xs text-slate-400">Disp 190.31 mm · YT 76.95 kN · Reinforce ends.</p>
+              </div>
+            </article>
+
+            <!-- Canvas 3 -->
+            <article data-subcase="100" class="contour-card group rounded-2xl border border-slate-800 bg-slate-950/75 overflow-hidden flex flex-col">
+              <button type="button" class="canvas-trigger overflow-hidden text-left focus:outline-none" data-diagram="upper-100" data-title="Upper Beam (45m) · 100 km/h Displacement Contour (Max 74.38 mm, SF 1.141)">
+                <canvas data-diagram="upper-100" class="diagram-canvas"></canvas>
+              </button>
+              <div class="p-4 space-y-1">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="text-sky-300">UPPER · 100 KM/H</span>
+                  <span class="text-emerald-400">SF 1.141</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Disp Max 74.38 mm</div>
+                <p class="text-xs text-slate-400">Stress 219.6 MPa · Verify top seal clearance.</p>
+              </div>
+            </article>
+
+            <!-- Canvas 4 -->
+            <article data-subcase="155" class="contour-card group rounded-2xl border border-slate-800 bg-slate-950/75 overflow-hidden flex flex-col">
+              <button type="button" class="canvas-trigger overflow-hidden text-left focus:outline-none" data-diagram="upper-155" data-title="Upper Beam (45m) · 155 km/h Stress & Yield Proximity Contour (Max 253.7 MPa, SF 0.987)">
+                <canvas data-diagram="upper-155" class="diagram-canvas"></canvas>
+              </button>
+              <div class="p-4 space-y-1">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="text-rose-300">UPPER · 155 KM/H</span>
+                  <span class="text-amber-400">SF 0.987</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Stress Max 253.7 MPa</div>
+                <p class="text-xs text-slate-400">Near A36 (248.2 MPa) · Sub-model hotspot.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. Career & Manufacturing Background Timeline -->
+    <section id="timeline" class="space-y-5">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Career &amp; Background</span>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Experience Timeline &amp; Industrial Roots</h2>
+        </div>
+        <span class="text-xs text-slate-400">Select any milestone to inspect the Case Brief</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <button type="button" data-case="fmc-megadoor" class="open-case-btn eng-card rounded-2xl p-4 text-left hover:border-sky-400/50 transition">
+          <div class="font-mono text-[10px] text-sky-300">CURRENT</div>
+          <div class="mt-1 text-sm font-bold text-white">FMC Vietnam</div>
+          <p class="mt-1 text-[11px] text-slate-400">Mega-Door 45m/20m FEA &amp; erection</p>
+        </button>
+
+        <button type="button" data-case="atad-qc" class="open-case-btn eng-card rounded-2xl p-4 text-left hover:border-emerald-400/50 transition">
+          <div class="font-mono text-[10px] text-emerald-300">2025–2026</div>
+          <div class="mt-1 text-sm font-bold text-white">ATAD Steel</div>
+          <p class="mt-1 text-[11px] text-slate-400">Heavy steel QC &amp; VBA BLA/PAI logs</p>
+        </button>
+
+        <button type="button" data-case="tube-bender" class="open-case-btn eng-card rounded-2xl p-4 text-left hover:border-cyan-400/50 transition">
+          <div class="font-mono text-[10px] text-cyan-300">2025–2026</div>
+          <div class="mt-1 text-sm font-bold text-white">HCMUT R&amp;D</div>
+          <p class="mt-1 text-[11px] text-slate-400">DN6 3D tube bender &amp; springback</p>
+        </button>
+
+        <button type="button" data-case="roll-forming" class="open-case-btn eng-card rounded-2xl p-4 text-left hover:border-amber-400/50 transition">
+          <div class="font-mono text-[10px] text-amber-300">MACHINERY</div>
+          <div class="mt-1 text-sm font-bold text-white">Ay-Tech &amp; Lines</div>
+          <p class="mt-1 text-[11px] text-slate-400">Roll-forming, orbital weld &amp; surveys</p>
+        </button>
+
+        <button type="button" data-case="chemtro-nidec" class="open-case-btn eng-card rounded-2xl p-4 text-left hover:border-slate-400/60 transition">
+          <div class="font-mono text-[10px] text-slate-300">FOUNDATION</div>
+          <div class="mt-1 text-sm font-bold text-white">Chemtro Vina</div>
+          <p class="mt-1 text-[11px] text-slate-400">Industrial machinery &amp; mfg eng</p>
+        </button>
+
+        <button type="button" data-case="chemtro-nidec" class="open-case-btn eng-card rounded-2xl p-4 text-left hover:border-slate-400/60 transition">
+          <div class="font-mono text-[10px] text-slate-300">FOUNDATION</div>
+          <div class="mt-1 text-sm font-bold text-white">Nidec</div>
+          <p class="mt-1 text-[11px] text-slate-400">Manufacturing &amp; process discipline</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Engineering Judgment Notes -->
+    <section id="judgment" class="space-y-5">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Engineering Judgment</span>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Findings &amp; Remediation Roadmap</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div class="eng-card rounded-2xl p-5 space-y-2">
+          <div class="font-mono text-[11px] text-sky-400">01 · SEALING GAP</div>
+          <h3 class="text-sm font-bold text-white">Blast-Room Seal Tolerances</h3>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Total deflection of 74–190 mm affects rubber seals and negative pressure; establish rail-travel serviceability limits before sign-off.
+          </p>
+        </div>
+
+        <div class="eng-card rounded-2xl p-5 space-y-2">
+          <div class="font-mono text-[11px] text-amber-300">02 · BOUNDARY HOTSPOTS</div>
+          <h3 class="text-sm font-bold text-white">Support &amp; Joint Hotspots</h3>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Peaks at 321.0 MPa (Intermediate) and 253.7 MPa (Upper) cluster near restraints; separate boundary singularities from chord stress.
+          </p>
+        </div>
+
+        <div class="eng-card rounded-2xl p-5 space-y-2">
+          <div class="font-mono text-[11px] text-cyan-300">03 · SUB-MODELING</div>
+          <h3 class="text-sm font-bold text-white">Sub-Models &amp; Weld Checks</h3>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Transfer nodal forces in <span class="font-mono text-white">SF &lt; 1.0</span> zones to shell/solid sub-models to audit gussets, welds, and buckling.
+          </p>
+        </div>
+
+        <div class="eng-card rounded-2xl p-5 space-y-2">
+          <div class="font-mono text-[11px] text-emerald-300">04 · PRE-CAMBER</div>
+          <h3 class="text-sm font-bold text-white">Pre-Camber &amp; Reinforcement</h3>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Apply <span class="font-mono text-white">pre-camber</span> opposite service load, add end gussets, and evaluate section upgrades for 155 km/h gusts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-800/80 bg-[#05080e]">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <span>Mechanical &amp; Structural Engineering Portfolio · Meindo 45m Mega-Door FEA</span>
+      <span class="font-mono">Autodesk Nastran · ANSYS · Delta PLC · VBA</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="lightbox-heading">
+    <div class="w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
+        <h3 id="lightbox-heading" class="text-sm font-semibold text-white"></h3>
+        <button id="lightbox-close" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700">
+          Close (ESC)
+        </button>
+      </div>
+      <div class="bg-[#080d17] p-4">
+        <canvas id="lightbox-canvas" class="w-full h-auto aspect-[16/10] rounded-lg"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Engineering Case Drawer -->
+  <div id="case-drawer" class="drawer-backdrop fixed inset-0 z-50 hidden justify-end bg-slate-950/75" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="flex h-full w-full max-w-xl flex-col border-l border-slate-800 bg-[#0c1320] shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 px-6 py-4">
+        <div>
+          <span id="drawer-tag" class="font-mono text-[11px] uppercase tracking-wider text-sky-400"></span>
+          <h3 id="drawer-title" class="mt-1 text-lg font-bold text-white"></h3>
+        </div>
+        <button id="drawer-close" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700">
+          Close (ESC)
+        </button>
+      </div>
+      <div id="drawer-body" class="flex-1 overflow-y-auto px-6 py-5 space-y-5 text-sm text-slate-300"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Print / Export handler
+      const btnPrint = document.getElementById('btn-print');
+      if (btnPrint) {
+        btnPrint.addEventListener('click', () => window.print());
+      }
+
+      // Project Filter Logic
+      const projBtns = document.querySelectorAll('.proj-filter-btn');
+      const projCards = document.querySelectorAll('.project-card');
+
+      projBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          projBtns.forEach((b) => {
+            const active = b.dataset.filter === filter;
+            b.className = active
+              ? 'proj-filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-sky-500 text-slate-950 transition'
+              : 'proj-filter-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition';
+          });
+          projCards.forEach((card) => {
+            const cat = card.dataset.category;
+            card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+          });
+        });
+      });
+
+      // Wind Subcase Switcher
+      const subBtns = document.querySelectorAll('.sub-btn');
+      const feaRows = document.querySelectorAll('.fea-row');
+      const contourCards = document.querySelectorAll('.contour-card');
+      let activeSubcase = 'all';
+
+      // SVG Chart State
+      const feaMetrics = [
+        { label: 'Inter · 100', subcase: '100', disp: 79.02, stress: 133.3, yt: 31.95, sf: 1.554 },
+        { label: 'Inter · 155', subcase: '155', disp: 190.31, stress: 321.0, yt: 76.95, sf: 0.645 },
+        { label: 'Upper · 100', subcase: '100', disp: 74.38, stress: 219.6, yt: null, sf: 1.141 },
+        { label: 'Upper · 155', subcase: '155', disp: 86.45, stress: 253.7, yt: null, sf: 0.987 },
+      ];
+      let activeMetric = 'disp';
+
+      function setSubcase(sub) {
+        activeSubcase = sub;
+        subBtns.forEach((btn) => {
+          const active = btn.dataset.subcase === sub;
+          btn.className = active
+            ? 'sub-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-sky-500 text-slate-950 transition'
+            : 'sub-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition';
+        });
+        feaRows.forEach((row) => {
+          row.classList.toggle('hidden', sub !== 'all' && row.dataset.subcase !== sub);
+        });
+        contourCards.forEach((card) => {
+          card.classList.toggle('hidden', sub !== 'all' && card.dataset.subcase !== sub);
+        });
+        drawSvgChart();
+      }
+
+      subBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setSubcase(btn.dataset.subcase));
+      });
+
+      // Metric Tabs
+      const metricTabs = document.querySelectorAll('.metric-tab');
+      metricTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeMetric = tab.dataset.metric;
+          metricTabs.forEach((t) => {
+            const active = t.dataset.metric === activeMetric;
+            t.className = active
+              ? 'metric-tab rounded-lg px-3 py-1.5 font-medium bg-sky-500/20 text-sky-300 border border-sky-400/30'
+              : 'metric-tab rounded-lg px-3 py-1.5 font-medium text-slate-400 hover:text-white border border-transparent';
+          });
+          drawSvgChart();
+        });
+      });
+
+      // SVG Chart Renderer
+      const svgChart = document.getElementById('fea-svg-chart');
+      const svgTooltip = document.getElementById('svg-tooltip');
+      const svgRefText = document.getElementById('svg-ref-text');
+
+      const metricMeta = {
+        disp: { unit: 'mm', max: 220, ref: 100, refLabel: 'Reference deflection: 100 mm' },
+        stress: { unit: 'MPa', max: 360, ref: 248.2, refLabel: 'ASTM A36 Yield: 248.2 MPa' },
+        sf: { unit: 'SF', max: 2.0, ref: 1.0, refLabel: 'Yield limit: SF = 1.0' },
+      };
+
+      function drawSvgChart() {
+        if (!svgChart) return;
+        const meta = metricMeta[activeMetric];
+        const rows = feaMetrics.filter((r) => activeSubcase === 'all' || r.subcase === activeSubcase);
+        const W = 860, H = 260, padL = 56, padR = 24, padT = 22, padB = 42;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const ns = 'http://www.w3.org/2000/svg';
+        const mk = (tag, attrs) => {
+          const el = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+          return el;
+        };
+
+        svgChart.innerHTML = '';
+
+        for (let i = 0; i <= 4; i++) {
+          const v = (meta.max / 4) * i;
+          const y = padT + plotH - (v / meta.max) * plotH;
+          svgChart.appendChild(mk('line', {
+            x1: padL, y1: y, x2: W - padR, y2: y,
+            stroke: 'rgba(148,163,184,0.14)', 'stroke-dasharray': '4 4'
+          }));
+          const t = mk('text', {
+            x: padL - 10, y: y + 4, 'text-anchor': 'end',
+            fill: '#94a3b8', 'font-size': '11', 'font-family': 'JetBrains Mono, monospace'
+          });
+          t.textContent = activeMetric === 'sf' ? v.toFixed(1) : Math.round(v);
+          svgChart.appendChild(t);
+        }
+
+        const refY = padT + plotH - (meta.ref / meta.max) * plotH;
+        svgChart.appendChild(mk('line', {
+          x1: padL, y1: refY, x2: W - padR, y2: refY,
+          stroke: '#f59e0b', 'stroke-width': '1.5', 'stroke-dasharray': '6 4'
+        }));
+        svgRefText.textContent = meta.refLabel;
+
+        const slotW = plotW / rows.length;
+        const barW = Math.min(104, slotW * 0.52);
+
+        rows.forEach((d, idx) => {
+          const val = d[activeMetric];
+          const bh = Math.max(4, (val / meta.max) * plotH);
+          const x = padL + idx * slotW + (slotW - barW) / 2;
+          const y = padT + plotH - bh;
+          const fill = d.subcase === '155' ? '#fb7185' : '#38bdf8';
+
+          const rect = mk('rect', {
+            x, y, width: barW, height: bh, rx: 8,
+            fill, 'fill-opacity': '0.9', class: 'cursor-pointer'
+          });
+
+          const onHover = (ev) => {
+            svgTooltip.classList.remove('hidden');
+            const ytPart = d.yt !== null ? ` | YT: ${d.yt} kN` : '';
+            svgTooltip.textContent = `${d.label} km/h — Disp: ${d.disp} mm | Stress: ${d.stress} MPa${ytPart} | SF: ${d.sf}`;
+            const box = svgChart.parentElement.getBoundingClientRect();
+            const left = Math.min(box.width - 340, Math.max(8, (ev.clientX || box.left + x) - box.left + 10));
+            svgTooltip.style.position = 'absolute';
+            svgTooltip.style.left = `${left}px`;
+            svgTooltip.style.top = '6px';
+          };
+
+          rect.addEventListener('mousemove', onHover);
+          rect.addEventListener('mouseenter', onHover);
+          rect.addEventListener('mouseleave', () => svgTooltip.classList.add('hidden'));
+
+          const vTxt = mk('text', {
+            x: x + barW / 2, y: y - 8, 'text-anchor': 'middle',
+            fill: '#f8fafc', 'font-size': '12', 'font-weight': '600',
+            'font-family': 'JetBrains Mono, monospace'
+          });
+          vTxt.textContent = `${val} ${meta.unit}`;
+
+          const lTxt = mk('text', {
+            x: x + barW / 2, y: H - 12, 'text-anchor': 'middle',
+            fill: '#cbd5e1', 'font-size': '12',
+            'font-family': 'JetBrains Mono, monospace'
+          });
+          lTxt.textContent = d.label;
+
+          svgChart.appendChild(rect);
+          svgChart.appendChild(vTxt);
+          svgChart.appendChild(lTxt);
+        });
+      }
+
+      // Canvas Contour / Truss Diagram Renderer
+      const diagramSpecs = {
+        'inter-100': {
+          title: 'INTERMEDIATE 45M · 100 KM/H',
+          metric: 'MAX DISP: 79.02 MM · SF: 1.554',
+          deflection: 26,
+          hotspotColor: '#38bdf8',
+          bays: 16,
+          isUpper: false,
+        },
+        'inter-155': {
+          title: 'INTERMEDIATE 45M · 155 KM/H',
+          metric: 'MAX STRESS: 321.0 MPa · SF: 0.645',
+          deflection: 58,
+          hotspotColor: '#fb7185',
+          bays: 16,
+          isUpper: false,
+        },
+        'upper-100': {
+          title: 'UPPER BEAM 45M · 100 KM/H',
+          metric: 'MAX DISP: 74.38 MM · SF: 1.141',
+          deflection: 24,
+          hotspotColor: '#22d3ee',
+          bays: 12,
+          isUpper: true,
+        },
+        'upper-155': {
+          title: 'UPPER BEAM 45M · 155 KM/H',
+          metric: 'MAX STRESS: 253.7 MPa · SF: 0.987',
+          deflection: 34,
+          hotspotColor: '#f59e0b',
+          bays: 12,
+          isUpper: true,
+        },
+      };
+
+      function renderDiagramCanvas(canvas, key) {
+        const spec = diagramSpecs[key];
+        if (!canvas || !spec) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(320, Math.round(rect.width || 480));
+        const h = Math.max(200, Math.round(rect.height || 300));
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        // Background + subtle color bar
+        ctx.fillStyle = '#080d17';
+        ctx.fillRect(0, 0, w, h);
+
+        // Contour gradient bar on left
+        const barX = 16, barY = 24, barW = 10, barH = h - 56;
+        const grad = ctx.createLinearGradient(0, barY, 0, barY + barH);
+        grad.addColorStop(0, '#ef4444');
+        grad.addColorStop(0.35, '#f59e0b');
+        grad.addColorStop(0.68, '#22c55e');
+        grad.addColorStop(1, '#2563eb');
+        ctx.fillStyle = grad;
+        ctx.fillRect(barX, barY, barW, barH);
+
+        // Draw deflected 3D-style truss span
+        const startX = 56, endX = w - 24;
+        const baseY = h * 0.44;
+        const trussH = spec.isUpper ? 34 : 24;
+        const bays = spec.bays;
+
+        const topPts = [];
+        const botPts = [];
+        for (let i = 0; i <= bays; i++) {
+          const t = i / bays;
+          const x = startX + t * (endX - startX);
+          const sag = Math.sin(Math.PI * t) * spec.deflection;
+          topPts.push({ x, y: baseY - trussH / 2 + sag });
+          botPts.push({ x, y: baseY + trussH / 2 + sag * 0.96 });
+        }
+
+        // Diagonals & verticals
+        ctx.lineWidth = 1.25;
+        for (let i = 0; i < bays; i++) {
+          const isEndHotspot = i === 0 || i === bays - 1;
+          ctx.strokeStyle = isEndHotspot ? spec.hotspotColor : 'rgba(148, 163, 184, 0.45)';
+          ctx.beginPath();
+          ctx.moveTo(topPts[i].x, topPts[i].y);
+          ctx.lineTo(botPts[i].x, botPts[i].y);
+          ctx.lineTo(topPts[i + 1].x, topPts[i + 1].y);
+          ctx.stroke();
+        }
+
+        // Chords
+        const chordGrad = ctx.createLinearGradient(startX, 0, endX, 0);
+        chordGrad.addColorStop(0, spec.hotspotColor);
+        chordGrad.addColorStop(0.5, '#38bdf8');
+        chordGrad.addColorStop(1, spec.hotspotColor);
+
+        ctx.strokeStyle = chordGrad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        topPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+
+        ctx.beginPath();
+        botPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+
+        // Support hotspot marker
+        ctx.fillStyle = spec.hotspotColor;
+        ctx.beginPath();
+        ctx.arc(topPts[0].x, topPts[0].y, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Labels
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillText(spec.title, 44, 18);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(spec.metric, 44, h - 10);
+      }
+
+      function renderAllCanvases() {
+        document.querySelectorAll('canvas.diagram-canvas').forEach((c) => {
+          renderDiagramCanvas(c, c.dataset.diagram);
+        });
+      }
+
+      // Lightbox Modal
+      const modal = document.getElementById('lightbox-modal');
+      const modalTitle = document.getElementById('lightbox-heading');
+      const modalCanvas = document.getElementById('lightbox-canvas');
+      const modalClose = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.canvas-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.diagram;
+          modalTitle.textContent = btn.dataset.title || '';
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          requestAnimationFrame(() => renderDiagramCanvas(modalCanvas, key));
+        });
+      });
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      window.addEventListener('resize', () => {
+        renderAllCanvases();
+        drawSvgChart();
+      });
+
+      // Init
+      setSubcase('all');
+      renderAllCanvases();
+    })();
+  </script>
+</body>
+</html>
+      // Engineering Case Drawer Data & Logic
+      const caseDetails = {
+        'fmc-megadoor': {
+          tag: 'FMC Vietnam · Current Role',
+          title: 'Mega-Door 45m & Fold-Up Doors (Meindo Blast & Paint Shop)',
+          summary: 'Structural truss and beam evaluation for the 45 m Meindo blast and paint shop door, alongside 20 m and 45 m industrial fold-up doors subjected to shipyard/coating-hall wind loads.',
+          highlights: [
+            'Benchmarked 100 km/h (Service) and 155 km/h (Ultimate Gust) wind subcases in Autodesk Nastran.',
+            'Intermediate Beam (1.371 t): SF min 1.554 (YT 31.95 kN) vs. 0.645 (YT 76.95 kN, Max 321.0 MPa).',
+            'Upper Beam (A36 248.2 MPa): SF min 1.141 (100 km/h) vs. 0.987 (155 km/h, Max 253.7 MPa).',
+            'Integrated pre-camber requirements, seal-gap clearances, and fail-safe hoist checks for erection.'
+          ],
+          stack: ['Autodesk Nastran', 'Wind FEA', 'Pre-camber', 'Fail-safe Hoist', 'Erection QC']
+        },
+        'atad-qc': {
+          tag: 'ATAD Steel Structure · 2025–2026',
+          title: 'Heavy Steel QC, Fit-Up & Automated VBA Blasting/Painting Logs',
+          summary: 'Quality control for heavy structural steelwork (including Long Thanh Airport scope) and standardized surface-record automation via Excel VBA.',
+          highlights: [
+            'Verified fit-up tolerances, assembly geometry, and weld quality before and after fabrication.',
+            'Automated BLA, PAI, CHECK_LIST, SURFACE_LOG, and PAINTING_LOG workbooks using Excel VBA.',
+            'Reduced reporting errors and accelerated NCR reconciliation across shop, QC, and supervision.'
+          ],
+          stack: ['Fit-up Inspection', 'Weld Verification', 'Excel VBA', 'BLA / PAI', 'SURFACE_LOG']
+        },
+        'tube-bender': {
+          tag: 'R&D / Prototype · 2025–2026 · HCMUT',
+          title: '3D Freeform Tube Bending Machine (DN6)',
+          summary: 'Research and prototype DN6 freeform tube bender inspired by movable-die push-bending, aligned with M.Eng Applied Mechanics work at HCMUT.',
+          highlights: [
+            'Parametric CAD modeling and rule automation in Autodesk Inventor iLogic.',
+            'Nonlinear elastoplastic ANSYS simulations to predict and compensate springback.',
+            'Multi-axis control architecture linking C#/Python middleware with Delta PLC drives.'
+          ],
+          stack: ['Inventor iLogic', 'ANSYS Nonlinear', 'Springback', 'C#/Python', 'Delta PLC']
+        },
+        'inertial-stamping': {
+          tag: 'Machine Design & Automation · Prior Machinery Firms',
+          title: 'Inertial Stamping, Riveting & Rotary Indexing Press',
+          summary: 'Inertial stamping and riveting sub-assemblies paired with a rotary indexing press, focused on shock isolation and repeatability.',
+          highlights: [
+            'Shock-load isolation protecting datum locks, bearings, and concentricity.',
+            'Cycle synchronization between indexing dwell and riveting/stamping strokes.'
+          ],
+          stack: ['Rotary Indexing', 'Shock Isolation', 'Machine Design', 'DFM']
+        },
+        'roll-forming': {
+          tag: 'Commissioning & Field Engineering',
+          title: 'Multi-Purpose C/Z Purlin Roll-Forming & Orbital Welding Line',
+          summary: 'Field commissioning for a C/Z purlin roll-forming line and an orbital welding system equipped with oscillation mechanics.',
+          highlights: [
+            'Plant surveys, concept CAD modeling, and strip-feed layout optimization.',
+            'Oscillation parameter tuning and commissioning sequences during factory acceptance.'
+          ],
+          stack: ['Roll-Forming', 'Orbital Welding', 'Oscillation', 'PLC Commissioning']
+        },
+        'custom-tooling': {
+          tag: 'Custom Fabrication & CAD Governance',
+          title: 'Custom 2100×1500×750mm Workstation & iLogic Automation',
+          summary: 'U-shaped steel-frame, rubberwood-top workstation combined with automated drawing exports and revision governance.',
+          highlights: [
+            '2100×1500×750 mm layout sized for instrument load, reach, and cable routing.',
+            'Inventor iLogic batch PDF/tolerance export with strict pre-weld vs. post-weld control.'
+          ],
+          stack: ['Steel & Rubberwood', 'Inventor iLogic', 'Batch PDF', 'Pre/Post-Weld Rev']
+        },
+        'chemtro-nidec': {
+          tag: 'Career Foundation · Manufacturing Engineering',
+          title: 'Chemtro Vina, Nidec & Ay-Tech — Industrial Roots',
+          summary: 'Foundational manufacturing and machinery experience across Chemtro Vina, Nidec, and Ay-Tech, anchoring process discipline and manufacturability.',
+          highlights: [
+            'Line operation standards, variation control, and cross-functional execution.',
+            'Bridging CAD/FEA intent with shop-floor fabrication, welding, and coating QC.'
+          ],
+          stack: ['Manufacturing Eng', 'Process Discipline', 'Industrial Machinery']
+        }
+      };
+
+      const drawer = document.getElementById('case-drawer');
+      const drawerTag = document.getElementById('drawer-tag');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerBody = document.getElementById('drawer-body');
+      const drawerClose = document.getElementById('drawer-close');
+      const btnOpenCvDrawer = document.getElementById('btn-open-cv-drawer');
+
+      function openCaseDrawer(key) {
+        const data = caseDetails[key] || caseDetails['fmc-megadoor'];
+        drawerTag.textContent = data.tag;
+        drawerTitle.textContent = data.title;
+        drawerBody.innerHTML = `
+          <p class="leading-relaxed text-slate-200">${data.summary}</p>
+          <div class="space-y-2.5">
+            <div class="font-mono text-xs uppercase tracking-wider text-sky-400">Key Execution Highlights</div>
+            <ul class="space-y-2 list-disc pl-5 text-xs leading-relaxed text-slate-300">
+              ${data.highlights.map((item) => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="space-y-2 pt-2 border-t border-slate-800">
+            <div class="font-mono text-xs uppercase tracking-wider text-slate-400">Stack / Standards</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${data.stack.map((s) => `<span class="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-sky-300">${s}</span>`).join('')}
+            </div>
+          </div>
+        `;
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      }
+
+      function closeCaseDrawer() {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.open-case-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openCaseDrawer(btn.dataset.case));
+      });
+
+      if (btnOpenCvDrawer) {
+        btnOpenCvDrawer.addEventListener('click', () => openCaseDrawer('fmc-megadoor'));
+      }
+
+      if (drawerClose) drawerClose.addEventListener('click', closeCaseDrawer);
+      if (drawer) {
+        drawer.addEventListener('click', (e) => {
+          if (e.target === drawer) closeCaseDrawer();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (drawer && !drawer.classList.contains('hidden')) closeCaseDrawer();
+          if (modal && !modal.classList.contains('hidden')) closeModal();
+        }
+      });
+
+      // Init
+      setSubcase('all');
+      renderAllCanvases();
+    })();
+  </script>
+</body>
+</html>
